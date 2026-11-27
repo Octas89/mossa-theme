@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skincare features · Mossa theme documentation</title>
+<meta name="description" content="Set up the ingredient glossary, key ingredients, before and after slider, shop by skin type and routines.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233E5A47'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='18' fill='%23EEF0EC' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar"><div class="topbar__inner">
+  <a class="brand" href="index.html">Mossa.<span>Docs</span></a>
+  <a class="cta" href="support.html">Get support</a>
+</div></header>
+<div class="layout">
+  <nav class="sidenav" aria-label="Documentation"><ul><li><a href="index.html">Getting started</a></li><li><a href="sections.html">Sections and blocks</a></li><li><a href="skincare.html" aria-current="page">Skincare features</a></li><li><a href="settings.html">Theme settings</a></li><li><a href="faq.html">FAQ</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="support.html">Support</a></li></ul></nav>
+  <main id="content">
+    <p class="eyebrow">Mossa 1.0.0</p>
+    <h1>Skincare features</h1>
+    
+<p class="lead">These features are what make Mossa a skincare theme. Most of them use Shopify's <strong>custom data</strong> (metafields and metaobjects), so you add product details once in your admin and the theme shows them everywhere.</p>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#glossary">Ingredient glossary</a>
+  <a href="#key-ingredients">Key ingredients</a>
+  <a href="#rows">How to use and full ingredients</a>
+  <a href="#labels">Ingredient labels</a>
+  <a href="#before-after">Before and after</a>
+  <a href="#skin-type">Shop by skin type</a>
+  <a href="#routine">Routine</a>
+</nav>
+
+<h2 id="glossary">Ingredient glossary</h2>
+<p>A page that lists every ingredient you use, with a search box, category filters and an A–Z index. Each ingredient is a <strong>metaobject</strong> entry, so you can also link products to it.</p>
+
+<h3>1. Create the Ingredient definition</h3>
+<ol class="steps"><li>In your admin, go to <span class="path">Settings <span aria-hidden="true">›</span> Custom data <span aria-hidden="true">›</span> Metaobjects</span> and click <strong>Add definition</strong>.</li><li>Name it <strong>Ingredient</strong>. Check that the type is <code>ingredient</code>.</li><li>Add these fields. Use these exact keys, so the theme can find them:<div class="table"><table><thead><tr><th scope="col">Field name</th><th scope="col">Key</th><th scope="col">Type</th></tr></thead><tbody><tr><td>Name</td><td><code>name</code></td><td>Single line text</td></tr><tr><td>Category</td><td><code>category</code></td><td>Single line text (for example <em>Humectant</em>, <em>Vitamin</em>, <em>Soothing</em>)</td></tr><tr><td>Benefit</td><td><code>benefit</code></td><td>Single line text: one short sentence</td></tr><tr><td>Description</td><td><code>description</code></td><td>Multi-line text or rich text</td></tr><tr><td>Image</td><td><code>image</code></td><td>File (image), optional</td></tr></tbody></table></div></li><li>Under <strong>Access options</strong>, turn on <strong>Storefronts</strong>. Without this, the glossary stays empty.</li><li>Click <strong>Save</strong>.</li></ol>
+
+<h3>2. Add your ingredients</h3>
+<p>Go to <span class="path">Content <span aria-hidden="true">›</span> Metaobjects <span aria-hidden="true">›</span> Ingredient</span> and click <strong>Add entry</strong> for each ingredient. Only <em>Name</em> is required.</p>
+
+<h3>3. Create the glossary page</h3>
+<ol class="steps"><li>Go to <span class="path">Online Store <span aria-hidden="true">›</span> Pages</span> and click <strong>Add page</strong>. Call it <em>Ingredient glossary</em>.</li><li>Under <strong>Theme template</strong>, choose <code>ingredients</code> and save.</li><li>Open the page in the theme editor. In the <strong>Ingredient glossary</strong> section, check that <strong>Metaobject type</strong> is <code>ingredient</code>.</li><li>Add the page to a menu so customers can find it.</li></ol>
+<aside class="callout callout--tip"><strong>Tip</strong> No metaobjects? You can add ingredients as <strong>Ingredient</strong> blocks in the glossary section instead. Blocks appear after any metaobject entries.</aside>
+<p><strong>Settings:</strong> show search, show category filters, show A–Z index, show images and columns on desktop.</p>
+
+<h2 id="key-ingredients">Key ingredients on product pages</h2>
+<p>Shows up to six star ingredients on each product page, each with its benefit. Each one links to its glossary entry.</p>
+<ol class="steps"><li>Go to <span class="path">Settings <span aria-hidden="true">›</span> Custom data <span aria-hidden="true">›</span> Products</span> and click <strong>Add definition</strong>.</li><li>Name it <strong>Key ingredients</strong>, with namespace and key <code>custom.ingredients</code>.</li><li>For the type, choose <strong>Metaobject</strong>, pick <strong>Ingredient</strong>, and select <strong>List of entries</strong>. Turn on <strong>Storefronts</strong> access, then save.</li><li>Open each product in your admin. Under <strong>Metafields</strong>, choose its key ingredients.</li><li>In the theme editor, open a product page. In <strong>Product information</strong>, add the <strong>Key ingredients</strong> block (it may already be there).</li><li>In the block, set <strong>Ingredient glossary page</strong> to your glossary page.</li></ol>
+<aside class="callout callout--note"><strong>Note</strong> If a product has no key ingredients, the block is hidden on that product.</aside>
+<aside class="callout callout--tip"><strong>Tip</strong> Using a different metafield? Type its namespace and key into the block's <strong>Product metafield</strong> setting.</aside>
+
+<h2 id="rows">How to use and full ingredient list</h2>
+<p>Use <strong>Collapsible row</strong> blocks connected to product metafields, so each product shows its own directions and full INCI list.</p>
+<ol class="steps"><li>Go to <span class="path">Settings <span aria-hidden="true">›</span> Custom data <span aria-hidden="true">›</span> Products</span> and add two definitions: <em>How to use</em> (<code>custom.how_to_use</code>, multi-line text) and <em>Full ingredient list</em> (<code>custom.full_ingredients</code>, multi-line text).</li><li>Fill them in on each product.</li><li>In the theme editor, select a <strong>Collapsible row</strong> block on the product page. Next to <strong>Row content</strong>, click the <strong>Connect dynamic source</strong> icon and choose the metafield.</li></ol>
+<aside class="callout callout--note"><strong>Note</strong> Rows with no content are hidden automatically, so products without directions won't show an empty row.</aside>
+
+<h2 id="labels">Ingredient labels</h2>
+<p>Small labels such as <em>Fragrance-free, Vegan, Cruelty-free</em> under the product title. Type them into the <strong>Ingredient labels</strong> block, separated by commas. To show different labels per product, create a single line text product metafield (for example <code>custom.labels</code>) and connect it to the block.</p>
+
+<h2 id="before-after">Before and after slider</h2>
+<p>Compares two photos with a slider that customers drag. It works with touch, mouse and keyboard, and screen readers announce its position.</p>
+<ol class="steps"><li>In the theme editor, click <strong>Add section</strong> and choose <strong>Before and after</strong>.</li><li>Upload a <strong>Before image</strong> and an <strong>After image</strong>, and set their labels.</li><li>Choose the image ratio (portrait, square or landscape), the starting position and the layout (text first, image first or stacked).</li><li>Add a heading, text and a caption.</li></ol>
+<aside class="callout callout--tip"><strong>Tip</strong> For a clean comparison, take both photos from the same angle, distance and light, and crop them identically.</aside>
+<aside class="callout callout--warn"><strong>Important</strong> Only show real, unretouched results, and use the caption to say how long the product was used. Misleading before and after images can break advertising rules in many countries. You can also use this section for texture shots, packaging or anything else worth comparing.</aside>
+
+<h2 id="skin-type">Shop by skin type</h2>
+<p>Tabs, one per skin type, that each show products from a collection. Customers switch tabs with a click or the arrow keys.</p>
+<ol class="steps"><li>Create one collection per skin type. The easiest way: tag products (for example <em>Dry skin</em>), then create automated collections with the condition <em>Product tag is equal to Dry skin</em>.</li><li>In the theme editor, add the <strong>Shop by skin type</strong> section.</li><li>Add one <strong>Skin type</strong> block per tab. For each, set the label, a short description, the collection and the link label.</li><li>Choose how many products to show per tab (2 to 4).</li></ol>
+
+<h2 id="routine">Routine</h2>
+<p>Shows a routine as numbered steps, such as cleanse, treat and protect, with one product per step. The <strong>Add all to cart</strong> button adds every step in one click.</p>
+<ol class="steps"><li>Add the <strong>Routine</strong> section.</li><li>Add one <strong>Step</strong> block per step. Choose the product and give the step a name and short text.</li><li>Turn <strong>Show add all to cart button</strong> on or off, and set the text beside it.</li></ol>
+<aside class="callout callout--note"><strong>Note</strong> Add all to cart skips sold-out products. For products with options, such as size, it adds the first available option. Customers can open any step to choose a different one.</aside>
+
+  </main>
+</div>
+<footer><div class="inner"><span>Mossa, a Shopify theme for skincare brands.</span><a href="support.html">Contact support</a></div></footer>
+</body>
+</html>

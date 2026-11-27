@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sections and blocks · Mossa theme documentation</title>
+<meta name="description" content="What every Mossa section does and how to set it up.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233E5A47'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='18' fill='%23EEF0EC' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar"><div class="topbar__inner">
+  <a class="brand" href="index.html">Mossa.<span>Docs</span></a>
+  <a class="cta" href="support.html">Get support</a>
+</div></header>
+<div class="layout">
+  <nav class="sidenav" aria-label="Documentation"><ul><li><a href="index.html">Getting started</a></li><li><a href="sections.html" aria-current="page">Sections and blocks</a></li><li><a href="skincare.html">Skincare features</a></li><li><a href="settings.html">Theme settings</a></li><li><a href="faq.html">FAQ</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="support.html">Support</a></li></ul></nav>
+  <main id="content">
+    <p class="eyebrow">Mossa 1.0.0</p>
+    <h1>Sections and blocks</h1>
+    
+<p class="lead">Every Mossa page is built from sections. Most sections can be added to any page, and each has its own color scheme and spacing settings.</p>
+<aside class="callout callout--note"><strong>Note</strong> Every section has <strong>Color scheme</strong>, <strong>Top padding</strong> and <strong>Bottom padding</strong> settings. They aren't repeated in the tables below.</aside>
+
+<h2 id="header-footer">Header, footer and announcement bar</h2>
+<div class="table"><table><thead><tr><th scope="col">Section</th><th scope="col">What it does</th><th scope="col">Main settings</th></tr></thead><tbody><tr><td>Announcement bar</td><td>A strip of rotating messages above the header, such as free shipping offers.</td><td>Add one <em>Announcement</em> block per message, each with optional link. Turn on autoplay to rotate them.</td></tr><tr><td>Header</td><td>Logo, menu, search, account and cart. Becomes translucent as customers scroll.</td><td>Menu, customer account menu, sticky header, country and language selectors.</td></tr><tr><td>Footer</td><td>Menus, text, newsletter signup, social links and payment icons.</td><td>Add <em>Menu</em> and <em>Text</em> blocks. Show newsletter, social icons, Follow on Shop, country and language selectors, payment icons and policy links.</td></tr></tbody></table></div>
+
+<h2 id="homepage">Homepage and content sections</h2>
+<div class="table"><table><thead><tr><th scope="col">Section</th><th scope="col">What it does</th><th scope="col">Main settings</th></tr></thead><tbody><tr><td>Image banner</td><td>The large hero at the top of the homepage.</td><td>Image, layout (full-width split, image beside text or text over image), image height. Blocks: eyebrow, heading, text, buttons.</td></tr><tr><td>Scrolling text</td><td>A slow-moving line of short messages, such as product promises.</td><td>Text blocks (with optional italic), size, speed, direction and border.</td></tr><tr><td>Collection list</td><td>Shop by concern: a row of collections with captions.</td><td>One <em>Collection</em> block per collection, with title and caption. Columns and image visibility.</td></tr><tr><td>Featured collection</td><td>A grid of products from one collection, such as bestsellers.</td><td>Collection, products to show, columns, swipe on mobile, view all button.</td></tr><tr><td>Shop by skin type</td><td>Tabs that show products for each skin type.</td><td>See <a href="skincare.html#skin-type">Shop by skin type</a>.</td></tr><tr><td>Image with text</td><td>An image beside text, such as an ingredient spotlight.</td><td>Image and image position. Without an image, it shows short text such as an ingredient symbol, with a caption. Blocks: eyebrow, heading, text, facts, button.</td></tr><tr><td>Before and after</td><td>A slider that compares two photos.</td><td>See <a href="skincare.html#before-after">Before and after</a>.</td></tr><tr><td>Routine</td><td>Numbered steps with a product each, and an add all to cart button.</td><td>See <a href="skincare.html#routine">Routine</a>.</td></tr><tr><td>Multicolumn</td><td>Short columns with an icon, image or large figure, such as brand promises.</td><td>Column style (icon beside text, large figure on card, or card), columns. One <em>Column</em> block each with icon, image or figure, title, text and an optional link.</td></tr><tr><td>Featured product</td><td>One product with its buy buttons, anywhere on your store.</td><td>Product. Blocks: text, title, price, description, variant picker, quantity, buy buttons, Custom Liquid and apps.</td></tr><tr><td>Rich text</td><td>Centered or left-aligned text with an optional button.</td><td>Alignment. Blocks: eyebrow, heading, text, button.</td></tr><tr><td>Blog posts</td><td>Recent articles from a blog.</td><td>Blog, number of posts, show date, view all button.</td></tr><tr><td>Newsletter</td><td>An email signup. Signups are added to your Shopify customer list.</td><td>Heading and text.</td></tr><tr><td>Ingredient glossary</td><td>A searchable list of ingredients.</td><td>See <a href="skincare.html#glossary">Ingredient glossary</a>.</td></tr><tr><td>Contact form</td><td>Name, email, phone and message form. Messages go to your store's email.</td><td>Heading.</td></tr><tr><td>Custom Liquid</td><td>Add your own code, such as an embed.</td><td>Liquid code.</td></tr><tr><td>Apps</td><td>Shows app blocks from apps you've installed.</td><td>Include page margins.</td></tr></tbody></table></div>
+
+<h2 id="product">Product page</h2>
+<p>Open a product page in the theme editor and click <strong>Product information</strong>. Each part of the product details is a block, so you can reorder, hide or duplicate them.</p>
+<div class="table"><table><thead><tr><th scope="col">Block</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>Text</td><td>A short line of text, such as the product type or a tagline.</td></tr><tr><td>Title, Price</td><td>Product name, and price with sale price, unit price and Shop Pay Installments.</td></tr><tr><td>Ingredient labels</td><td>Small labels such as <em>Fragrance-free</em> or <em>Vegan</em>. Separate labels with commas, or connect a product metafield to show different labels per product.</td></tr><tr><td>Description</td><td>The product description from your admin.</td></tr><tr><td>Key ingredients</td><td>The product's star ingredients, each linked to the glossary. See <a href="skincare.html#key-ingredients">Key ingredients</a>.</td></tr><tr><td>Variant picker</td><td>Size and shade options, shown as buttons, color swatches or a dropdown.</td></tr><tr><td>Quantity, Buy buttons</td><td>Quantity selector, add to cart, accelerated checkout buttons, subscription options and pickup availability.</td></tr><tr><td>Collapsible row</td><td>Expandable rows for how to use, full ingredient list, shipping and more. Content can come from text, a page or a product metafield. Empty rows are hidden.</td></tr><tr><td>Complementary products</td><td>Products that go well with this one, from the Shopify Search & Discovery app.</td></tr><tr><td>Share</td><td>A share link for the product.</td></tr><tr><td>Custom Liquid, Apps</td><td>Your own code, or blocks from apps.</td></tr></tbody></table></div>
+<p>Section settings: <strong>Image style</strong> (portrait to fill the frame, or square to show the whole image) and <strong>Show breadcrumb</strong>.</p>
+<p>Below the product information, the <strong>Related products</strong> section shows products recommended by Shopify.</p>
+
+<h2 id="collection">Collection and search pages</h2>
+<p>The <strong>Product grid</strong> section on collection pages and the <strong>Search results</strong> section both support filtering and sorting. Choose products per page and columns on desktop and mobile.</p>
+<aside class="callout callout--tip"><strong>Tip</strong> To choose which filters appear (price, availability, product type, skin type and so on), install the free <strong>Shopify Search &amp; Discovery</strong> app and go to <span class="path">Search & Discovery <span aria-hidden="true">›</span> Filters</span>.</aside>
+
+  </main>
+</div>
+<footer><div class="inner"><span>Mossa, a Shopify theme for skincare brands.</span><a href="support.html">Contact support</a></div></footer>
+</body>
+</html>
