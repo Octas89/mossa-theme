@@ -1,13 +1,13 @@
 """Builds the Mossa documentation site into docs/ (served by GitHub Pages).
 
 Usage: python3 build.py
-Set TALLY_FORM_ID to your Tally form's ID (the part after tally.so/r/) to embed
-the support form. Leave it empty to show a "form coming soon" notice instead.
+JOTFORM_FORM_ID is the support form's ID (the number in its form.jotform.com
+link). Leave it empty to show a "form coming soon" notice instead.
 """
 import html
 import os
 
-TALLY_FORM_ID = ''
+JOTFORM_FORM_ID = '263305992844062'
 THEME_VERSION = '1.0.0'
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'docs')
 
@@ -378,11 +378,13 @@ def _():
 
 @page('support.html', 'Support', 'Get help with the Mossa Shopify theme.')
 def _():
-    if TALLY_FORM_ID:
-        form = (f'<iframe data-tally-src="https://tally.so/embed/{TALLY_FORM_ID}?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" '
-                'loading="lazy" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0" title="Mossa support request"></iframe>'
-                '<script async src="https://tally.so/widgets/embed.js"></script>'
-                f'<p class="muted small">Form not loading? <a href="https://tally.so/r/{TALLY_FORM_ID}">Open it in a new page</a>.</p>')
+    if JOTFORM_FORM_ID:
+        fid = JOTFORM_FORM_ID
+        form = (f'<iframe id="JotFormIFrame-{fid}" title="Mossa support request" allow="fullscreen" '
+                f'src="https://form.jotform.com/{fid}" class="support-form" scrolling="no"></iframe>'
+                '<script src="https://cdn.jotfor.ms/s/umd/latest/for-form-embed-handler.js"></script>'
+                f'<script>window.jotformEmbedHandler("iframe[id=\'JotFormIFrame-{fid}\']", "https://form.jotform.com/")</script>'
+                f'<p class="muted small">Form not loading? <a href="https://form.jotform.com/{fid}">Open it in a new page</a>.</p>')
     else:
         form = note('The support form is being set up and will be here shortly.', 'note')
     return f'''
@@ -488,6 +490,7 @@ td:first-child{font-weight:500;white-space:nowrap}
 footer{border-top:1px solid var(--border);color:var(--muted);font-size:.9rem}
 footer .inner{max-width:var(--max);margin:0 auto;padding:2rem 1.5rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
 iframe{border:0}
+.support-form{display:block;width:100%;min-height:1100px;margin:1rem 0;border-radius:var(--radius);background:#fff}
 '''
 
 
