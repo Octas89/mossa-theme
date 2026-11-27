@@ -58,7 +58,7 @@ def _():
 <p class="lead">Mossa is a Shopify theme for skincare and beauty brands. It keeps things calm and clear, so customers can see what's in each product and how to use it.</p>
 
 <div class="cards">
-  <a class="card" href="skincare.html"><span class="card__title">Set up skincare features</span><span>Ingredient glossary, key ingredients, before and after, shop by skin type and routines.</span></a>
+  <a class="card" href="skincare.html"><span class="card__title">Set up skincare features</span><span>Formula labels, ingredient glossary, key ingredients, before and after, shop by skin type and routines.</span></a>
   <a class="card" href="sections.html"><span class="card__title">Build your pages</span><span>Every section and block, and what each one is for.</span></a>
   <a class="card" href="faq.html"><span class="card__title">Common questions</span><span>Quick answers to what merchants ask most.</span></a>
 </div>
@@ -121,7 +121,7 @@ def _():
 
 <h2 id="homepage">Homepage and content sections</h2>
 {table(['Section', 'What it does', 'Main settings'], [
-    ['Image banner', 'The large hero at the top of the homepage.', 'Image, layout (full-width split, image beside text or text over image), image height. Blocks: eyebrow, heading, text, buttons.'],
+    ['Image banner', 'The large hero at the top of the homepage.', 'Image, layout (full-width split, image beside text or text over image), image height. Blocks: eyebrow, heading, text, buttons and a <a href="skincare.html#formula">formula label</a> over the image.'],
     ['Scrolling text', 'A slow-moving line of short messages, such as product promises.', 'Text blocks (with optional italic), size, speed, direction and border.'],
     ['Collection list', 'Shop by concern: a row of collections with captions.', 'One <em>Collection</em> block per collection, with title and caption. Columns and image visibility.'],
     ['Featured collection', 'A grid of products from one collection, such as bestsellers.', 'Collection, products to show, columns, swipe on mobile, view all button.'],
@@ -147,6 +147,7 @@ def _():
     ['Title, Price', 'Product name, and price with sale price, unit price and Shop Pay Installments.'],
     ['Ingredient labels', 'Small labels such as <em>Fragrance-free</em> or <em>Vegan</em>. Separate labels with commas, or connect a product metafield to show different labels per product.'],
     ['Description', 'The product description from your admin.'],
+    ['Formula label', 'The product\'s key actives and their strengths, shown as a lab-style label. See <a href="skincare.html#formula">Formula labels</a>.'],
     ['Key ingredients', 'The product\'s star ingredients, each linked to the glossary. See <a href="skincare.html#key-ingredients">Key ingredients</a>.'],
     ['Variant picker', 'Size and shade options, shown as buttons, color swatches or a dropdown.'],
     ['Quantity, Buy buttons', 'Quantity selector, add to cart, accelerated checkout buttons, subscription options and pickup availability.'],
@@ -164,12 +165,13 @@ def _():
 '''
 
 
-@page('skincare.html', 'Skincare features', 'Set up the ingredient glossary, key ingredients, before and after slider, shop by skin type and routines.')
+@page('skincare.html', 'Skincare features', 'Set up formula labels, the ingredient glossary, key ingredients, before and after slider, shop by skin type and routines.')
 def _():
     return f'''
 <p class="lead">These features are what make Mossa a skincare theme. Most of them use Shopify's <strong>custom data</strong> (metafields and metaobjects), so you add product details once in your admin and the theme shows them everywhere.</p>
 
 <nav class="toc" aria-label="On this page">
+  <a href="#formula">Formula labels</a>
   <a href="#glossary">Ingredient glossary</a>
   <a href="#key-ingredients">Key ingredients</a>
   <a href="#rows">How to use and full ingredients</a>
@@ -178,6 +180,37 @@ def _():
   <a href="#skin-type">Shop by skin type</a>
   <a href="#routine">Routine</a>
 </nav>
+
+<h2 id="formula">Formula labels</h2>
+<p>Mossa's signature: a label like the one on a lab bottle, listing a product's key actives and their strengths, with dotted leaders between each name and value. It appears in three places:</p>
+<ul>
+  <li><strong>Product pages:</strong> the <strong>Formula label</strong> block, usually under the description.</li>
+  <li><strong>Product cards:</strong> a thin strip under the product name with the product type and the first line of the formula, such as <em>Niacinamide 10%</em>.</li>
+  <li><strong>Homepage hero:</strong> the <strong>Formula label</strong> block in the image banner, laid over the image.</li>
+</ul>
+
+<h3>1. Create the Formula metafield</h3>
+{steps(
+    f'Go to {path("Settings", "Custom data", "Products")} and click <strong>Add definition</strong>.',
+    'Name it <strong>Formula</strong>, with namespace and key <code>custom.formula</code>.',
+    'For the type, choose <strong>Multi-line text</strong>. Turn on <strong>Storefronts</strong> access, then save.',
+)}
+
+<h3>2. Add a formula to each product</h3>
+<p>Open a product in your admin. Under <strong>Metafields</strong>, fill in <strong>Formula</strong> with one line per entry, written as <em>Name: value</em>:</p>
+<pre><code>Niacinamide: 10%
+Zinc PCA: 1%
+pH: 6.0</code></pre>
+<p>The first line is the one shown on product cards, so put the star active first. Up to six lines show on product pages, and four on the hero. Lines work for tools and kits too, such as <em>Stone: Jade</em> or <em>Contents: 4 minis</em>. A line without a colon shows as a single full-width row.</p>
+{note('Only list strengths you can stand behind. Customers read these numbers as a promise, and claims about concentrations may need to match your product labels and local rules.', 'warn')}
+
+<h3>3. Show the labels</h3>
+{steps(
+    'In the theme editor, open a product page. In <strong>Product information</strong>, add the <strong>Formula label</strong> block (it may already be there) and drag it where you want it. You can change its heading and choose whether to show the product name.',
+    f'To show formulas on product cards, go to {path("Theme settings", "Formula labels")} and check <strong>Show the first formula line on product cards</strong>.',
+    'To add a label to the homepage hero, select the <strong>Image banner</strong> section and add a <strong>Formula label</strong> block. Pick a product to use its formula, or type the lines yourself. Choose where it sits on the image: bottom left, bottom right or top right. On phones it always sits at the bottom left, clear of faces in portrait photos.',
+)}
+{note('Using a different metafield? Type its namespace and key into <strong>Formula metafield</strong> under ' + path("Theme settings", "Formula labels") + '. Products without a formula simply don\'t show a label.', 'tip')}
 
 <h2 id="glossary">Ingredient glossary</h2>
 <p>A page that lists every ingredient you use, with a search box, category filters and an A–Z index. Each ingredient is a <strong>metaobject</strong> entry, so you can also link products to it.</p>
@@ -287,7 +320,15 @@ def _():
 {note('Keep enough contrast between text and background colors so everyone can read your store. Aim for a contrast ratio of at least 4.5:1.')}
 
 <h2 id="typography">Typography</h2>
-<p>Choose separate fonts for headings, body text and labels (the small uppercase text above headings and on buttons). Headings and body text each have a size scale. Turn off <strong>Use uppercase labels</strong> for sentence case labels. Fonts come from the Shopify font library and load quickly.</p>
+<p>Choose separate fonts for headings, body text and labels (the small uppercase text above headings, on badges and in formula labels). Headings and body text each have a size scale. Turn off <strong>Use uppercase labels</strong> for sentence case labels. Fonts come from the Shopify font library and load quickly.</p>
+<p>By default, headings and body text use Instrument Sans and labels use IBM Plex Mono. The monospace label font gives formula labels their precise, lab-sheet look.</p>
+
+<h2 id="formula-labels">Formula labels</h2>
+{table(['Setting', 'What it does'], [
+    ['Formula metafield', 'The product metafield that holds each formula, as namespace and key. Default: <code>custom.formula</code>. See <a href="skincare.html#formula">Formula labels</a>.'],
+    ['Show the first formula line on product cards', 'Adds a strip under each product card with the product type and the formula\'s first line.'],
+    ['Number section headings', 'Adds a fine rule and an index number, such as (01), above each section heading.'],
+])}
 
 <h2 id="layout">Layout</h2>
 <ul>
@@ -306,7 +347,7 @@ def _():
 {note('Customers who turn on reduced motion on their device never see these animations, whatever your settings.', 'note')}
 
 <h2 id="cards">Product cards</h2>
-<p>Product cards appear in collections, search, recommendations and featured collections. Choose the image ratio, tinted image backgrounds, second image on hover, product type, vendor and the <strong>quick add</strong> button. Quick add adds products with one option straight to the cart; for products with options it links to the product page.</p>
+<p>Product cards appear in collections, search, recommendations and featured collections. Choose the image ratio, tinted image backgrounds, second image on hover, product type, vendor and the <strong>quick add</strong> button. The product type shows in the strip under the product name, together with the first formula line when <a href="#formula-labels">formula labels</a> are on. Quick add adds products with one option straight to the cart; for products with options it links to the product page.</p>
 
 <h2 id="cart">Cart</h2>
 <ul>
@@ -335,6 +376,7 @@ FAQ = [
     ('Skincare features', [
         ('My ingredient glossary is empty. What should I check?', 'Check three things: the Ingredient metaobject definition has <strong>Storefronts</strong> access turned on; you\'ve added at least one entry; and the section\'s <strong>Metaobject type</strong> matches your definition\'s type (usually <code>ingredient</code>).'),
         ('Key ingredients don\'t show on a product.', 'The block hides when the product has no ingredients. Check that the product\'s <em>Key ingredients</em> metafield is filled in, that the metafield has Storefronts access, and that the block\'s <strong>Product metafield</strong> setting matches its namespace and key (for example <code>custom.ingredients</code>).'),
+        ('A formula label doesn\'t show on a product.', 'The label hides when the product has no formula. Check that the product\'s <em>Formula</em> metafield is filled in, that the metafield has Storefronts access, and that <strong>Formula metafield</strong> in Theme settings › Formula labels matches its namespace and key (for example <code>custom.formula</code>).'),
         ('Can I use the glossary without metaobjects?', 'Yes. Add <strong>Ingredient</strong> blocks to the glossary section. You won\'t be able to link products to them, though.'),
         ('How do I show different directions on each product?', 'Create a <em>How to use</em> product metafield, then connect it to a Collapsible row block. See <a href="skincare.html#rows">How to use and full ingredients</a>.'),
         ('What photos work best for the before and after slider?', 'Two photos with the same framing, angle and light, cropped to the same size. Only show real results.'),
@@ -368,7 +410,8 @@ def _():
     return f'''
 <h2 id="v1-0-0">1.0.0 <span class="muted">· First release</span></h2>
 <ul>
-  <li>Calm, modern design with Instrument Sans, square buttons, a split hero and a scrolling text section.</li>
+  <li>Calm, modern design with Instrument Sans, IBM Plex Mono labels, square buttons, a split hero, numbered section headings and a scrolling text section.</li>
+  <li>Formula labels: a lab-style label with each product's key actives and strengths, on product pages, product cards and the homepage hero.</li>
   <li>Skincare features: ingredient glossary from metaobjects, key ingredients on product pages, a before and after slider, shop by skin type tabs and a routine builder.</li>
   <li>Scroll reveals, parallax, hover effects and page transitions, each with a setting to turn it off.</li>
   <li>Filtering, predictive search, cart drawer, accelerated checkout, subscriptions, gift cards, pickup availability, and country and language selectors.</li>
@@ -455,6 +498,8 @@ h3{font-weight:500;font-size:1.15rem;margin:2rem 0 .5rem}
 .lead{font-size:1.2rem;color:var(--muted);margin:0 0 2rem}
 .muted{color:var(--muted);font-weight:400}.small{font-size:.9rem}
 code{font:500 .88em ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(62,90,71,.1);padding:.1em .35em;border-radius:3px}
+pre{margin:0 0 1.2em;padding:1em 1.2em;background:rgba(62,90,71,.07);border:1px solid rgba(62,90,71,.18);border-radius:6px;overflow-x:auto;line-height:1.7}
+pre code{background:none;padding:0;font-size:.92em}
 .path{font-weight:500}
 @media(min-width:640px){.path{white-space:nowrap}}
 .cards{display:grid;gap:1rem;margin:0 0 1rem}

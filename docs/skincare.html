@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skincare features · Mossa theme documentation</title>
-<meta name="description" content="Set up the ingredient glossary, key ingredients, before and after slider, shop by skin type and routines.">
+<meta name="description" content="Set up formula labels, the ingredient glossary, key ingredients, before and after slider, shop by skin type and routines.">
 <meta name="author" content="Webspark Studio">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
@@ -26,6 +26,7 @@
 <p class="lead">These features are what make Mossa a skincare theme. Most of them use Shopify's <strong>custom data</strong> (metafields and metaobjects), so you add product details once in your admin and the theme shows them everywhere.</p>
 
 <nav class="toc" aria-label="On this page">
+  <a href="#formula">Formula labels</a>
   <a href="#glossary">Ingredient glossary</a>
   <a href="#key-ingredients">Key ingredients</a>
   <a href="#rows">How to use and full ingredients</a>
@@ -34,6 +35,29 @@
   <a href="#skin-type">Shop by skin type</a>
   <a href="#routine">Routine</a>
 </nav>
+
+<h2 id="formula">Formula labels</h2>
+<p>Mossa's signature: a label like the one on a lab bottle, listing a product's key actives and their strengths, with dotted leaders between each name and value. It appears in three places:</p>
+<ul>
+  <li><strong>Product pages:</strong> the <strong>Formula label</strong> block, usually under the description.</li>
+  <li><strong>Product cards:</strong> a thin strip under the product name with the product type and the first line of the formula, such as <em>Niacinamide 10%</em>.</li>
+  <li><strong>Homepage hero:</strong> the <strong>Formula label</strong> block in the image banner, laid over the image.</li>
+</ul>
+
+<h3>1. Create the Formula metafield</h3>
+<ol class="steps"><li>Go to <span class="path">Settings <span aria-hidden="true">›</span> Custom data <span aria-hidden="true">›</span> Products</span> and click <strong>Add definition</strong>.</li><li>Name it <strong>Formula</strong>, with namespace and key <code>custom.formula</code>.</li><li>For the type, choose <strong>Multi-line text</strong>. Turn on <strong>Storefronts</strong> access, then save.</li></ol>
+
+<h3>2. Add a formula to each product</h3>
+<p>Open a product in your admin. Under <strong>Metafields</strong>, fill in <strong>Formula</strong> with one line per entry, written as <em>Name: value</em>:</p>
+<pre><code>Niacinamide: 10%
+Zinc PCA: 1%
+pH: 6.0</code></pre>
+<p>The first line is the one shown on product cards, so put the star active first. Up to six lines show on product pages, and four on the hero. Lines work for tools and kits too, such as <em>Stone: Jade</em> or <em>Contents: 4 minis</em>. A line without a colon shows as a single full-width row.</p>
+<aside class="callout callout--warn"><strong>Important</strong> Only list strengths you can stand behind. Customers read these numbers as a promise, and claims about concentrations may need to match your product labels and local rules.</aside>
+
+<h3>3. Show the labels</h3>
+<ol class="steps"><li>In the theme editor, open a product page. In <strong>Product information</strong>, add the <strong>Formula label</strong> block (it may already be there) and drag it where you want it. You can change its heading and choose whether to show the product name.</li><li>To show formulas on product cards, go to <span class="path">Theme settings <span aria-hidden="true">›</span> Formula labels</span> and check <strong>Show the first formula line on product cards</strong>.</li><li>To add a label to the homepage hero, select the <strong>Image banner</strong> section and add a <strong>Formula label</strong> block. Pick a product to use its formula, or type the lines yourself. Choose where it sits on the image: bottom left, bottom right or top right. On phones it always sits at the bottom left, clear of faces in portrait photos.</li></ol>
+<aside class="callout callout--tip"><strong>Tip</strong> Using a different metafield? Type its namespace and key into <strong>Formula metafield</strong> under <span class="path">Theme settings <span aria-hidden="true">›</span> Formula labels</span>. Products without a formula simply don't show a label.</aside>
 
 <h2 id="glossary">Ingredient glossary</h2>
 <p>A page that lists every ingredient you use, with a search box, category filters and an A–Z index. Each ingredient is a <strong>metaobject</strong> entry, so you can also link products to it.</p>
