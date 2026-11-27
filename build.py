@@ -502,6 +502,7 @@ def render(slug, title, description, body):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(page_title)}</title>
 <meta name="description" content="{html.escape(description)}">
+<meta name="author" content="Webspark Studio">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -521,7 +522,7 @@ def render(slug, title, description, body):
     {body}
   </main>
 </div>
-<footer><div class="inner"><span>Mossa, a Shopify theme for skincare brands.</span><a href="support.html">Contact support</a></div></footer>
+<footer><div class="inner"><span>Mossa, a Shopify theme for skincare brands, by Webspark Studio.</span><a href="support.html">Contact support</a></div></footer>
 </body>
 </html>
 '''
